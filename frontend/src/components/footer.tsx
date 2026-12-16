@@ -131,9 +131,6 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             <Link href={localePath(locale, "/terms")} className="hover:text-white">
               {dict.footer.terms}
             </Link>
-            <Link href={`/${locale}/admin`} className="hover:text-white">
-              {dict.footer.admin}
-            </Link>
             <span className="hidden h-3 w-px bg-white/20 md:inline-block" />
             <span>{dict.footer.languageLabel}:</span>
             <Link href="/en" className="hover:text-white" hrefLang="en">

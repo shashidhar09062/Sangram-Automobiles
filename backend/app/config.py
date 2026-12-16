@@ -18,16 +18,8 @@ class Settings(BaseSettings):
     database_url: str = (
         "postgresql+psycopg://sangram:sangram_dev_password@127.0.0.1:55432/sangram"
     )
-    jwt_secret: str = "dev-only-secret-change-me-in-production-32chars"
-    jwt_algorithm: str = "HS256"
-    access_token_expire_minutes: int = 720
-
-    admin_email: str = "admin@sangramautomobiles.in"
-    admin_password: str = "SangramAdmin@2026"
-    admin_name: str = "Sangram Admin"
 
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
-    cookie_secure: bool = False
     auto_seed: bool = True
 
     upload_dir: str = "uploads"
@@ -36,9 +28,9 @@ class Settings(BaseSettings):
     rate_limit_enabled: bool = True
     enquiry_rate_limit: int = 6
     enquiry_rate_window_seconds: int = 600
-    login_rate_limit: int = 10
-    login_rate_window_seconds: int = 900
     duplicate_window_seconds: int = 300
+
+    ip_hash_secret: str = "dev-only-ip-hash-secret-change-in-production"
 
     vercel_blob_token: str | None = None
 

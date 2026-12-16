@@ -16,7 +16,7 @@ router = APIRouter(prefix="/api/v1", tags=["enquiries"])
 
 
 def _ip_hash(ip: str) -> str:
-    return hashlib.sha256(f"{ip}:{settings.jwt_secret}".encode()).hexdigest()[:32]
+    return hashlib.sha256(f"{ip}:{settings.ip_hash_secret}".encode()).hexdigest()[:32]
 
 
 @router.post("/enquiries", status_code=status.HTTP_201_CREATED)

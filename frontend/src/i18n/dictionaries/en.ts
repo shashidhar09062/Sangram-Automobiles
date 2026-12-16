@@ -361,10 +361,10 @@ export const en = {
       "If you choose to continue a conversation on WhatsApp, your communication is handled through WhatsApp and is subject to WhatsApp's own privacy terms. Links to Instagram and Google Maps take you to external services governed by their own policies.",
     s4Title: "4. Storage and security",
     s4Body:
-      "Enquiries are stored securely in our database with restricted administrative access. We apply reasonable technical and organisational safeguards, including server-side validation, rate limiting and protected admin access. No method of transmission or storage is completely secure, so please avoid sharing sensitive information such as bank details in enquiry messages.",
+      "Enquiries are stored securely in our database. We apply reasonable technical and organisational safeguards, including server-side validation and rate limiting. No method of transmission or storage is completely secure, so please avoid sharing sensitive information such as bank details in enquiry messages.",
     s5Title: "5. Cookies and sessions",
     s5Body:
-      "This website does not use advertising or analytics cookies. A strictly necessary session cookie is used only when an administrator signs in to the management dashboard, to keep that admin session authenticated.",
+      "This website does not use advertising, analytics, or session cookies.",
     s6Title: "6. Your choices and contact",
     s6Body:
       "You may ask us to correct, update or delete the enquiry information you have submitted by calling or messaging +91 86693 71998 or emailing Shivgadikar1998@gmail.com. We will respond within a reasonable time.",
@@ -421,7 +421,6 @@ export const en = {
     followTitle: "Follow",
     privacy: "Privacy Policy",
     terms: "Terms & Conditions",
-    admin: "Admin",
     rights: "All rights reserved.",
     languageLabel: "Language",
   },

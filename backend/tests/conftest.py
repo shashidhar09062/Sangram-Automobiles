@@ -16,9 +16,6 @@ os.environ["SAGRAM_ENVIRONMENT"] = "test"
 os.environ["SAGRAM_AUTO_SEED"] = "true"
 os.environ["SAGRAM_RATE_LIMIT_ENABLED"] = "false"
 os.environ["SAGRAM_UPLOAD_DIR"] = str(TEST_UPLOADS)
-os.environ["SAGRAM_ADMIN_EMAIL"] = "admin@sangramautomobiles.in"
-os.environ["SAGRAM_ADMIN_PASSWORD"] = "SangramAdmin@2026"
-os.environ["SAGRAM_COOKIE_SECURE"] = "false"
 os.environ["SAGRAM_CORS_ORIGINS"] = "http://localhost:3000"
 
 import pytest  # noqa: E402
@@ -29,9 +26,6 @@ from app.database import Base, SessionLocal, engine  # noqa: E402
 from app.main import app  # noqa: E402
 from app.rate_limit import limiter  # noqa: E402
 from app.seed import seed_database  # noqa: E402
-
-ADMIN_EMAIL = "admin@sangramautomobiles.in"
-ADMIN_PASSWORD = "SangramAdmin@2026"
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -51,7 +45,7 @@ def _clean_state():
         conn.execute(
             text(
                 "TRUNCATE TABLE enquiry_notes, enquiries, product_images, gallery_images, "
-                "products, categories, admin_users RESTART IDENTITY CASCADE"
+                "products, categories RESTART IDENTITY CASCADE"
             )
         )
     with SessionLocal() as db:
@@ -64,16 +58,6 @@ def _clean_state():
 def client():
     with TestClient(app) as c:
         yield c
-
-
-@pytest.fixture()
-def admin_client(client):
-    r = client.post(
-        "/api/v1/admin/auth/login",
-        json={"email": ADMIN_EMAIL, "password": ADMIN_PASSWORD},
-    )
-    assert r.status_code == 200, r.text
-    return client
 
 
 @pytest.fixture()

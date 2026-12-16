@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .config import settings, get_settings
 from .database import Base, SessionLocal, engine
-from .routers import admin, admin_auth, enquiries, public
+from .routers import enquiries, public
 from .seed import seed_database
 
 
@@ -45,15 +45,6 @@ app.add_middleware(
 
 @app.middleware("http")
 async def security_middleware(request: Request, call_next):
-    # CSRF origin check for state-changing admin API calls.
-    if (
-        request.method in {"POST", "PUT", "PATCH", "DELETE"}
-        and request.url.path.startswith("/api/v1/admin")
-    ):
-        origin = request.headers.get("origin")
-        if origin and origin not in settings.cors_origin_list:
-            return JSONResponse(status_code=403, content={"detail": "Origin not allowed"})
-
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
@@ -73,8 +64,6 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
 
 app.include_router(public.router)
 app.include_router(enquiries.router)
-app.include_router(admin_auth.router)
-app.include_router(admin.router)
 
 # Serve local uploads only in development. In production (Vercel), images are served via Vercel Blob URLs.
 if settings.environment != "production":
