@@ -11,6 +11,7 @@ from .database import Base, SessionLocal, engine
 from .routers import admin, admin_auth, enquiries, public
 from .seed import seed_database
 
+
 UPLOAD_PATH = Path(settings.upload_dir)
 UPLOAD_PATH.mkdir(parents=True, exist_ok=True)
 
@@ -74,4 +75,7 @@ app.include_router(public.router)
 app.include_router(enquiries.router)
 app.include_router(admin_auth.router)
 app.include_router(admin.router)
-app.mount("/uploads", StaticFiles(directory=str(UPLOAD_PATH)), name="uploads")
+
+# Serve local uploads only in development. In production (Vercel), images are served via Vercel Blob URLs.
+if settings.environment != "production":
+    app.mount("/uploads", StaticFiles(directory=str(UPLOAD_PATH)), name="uploads")

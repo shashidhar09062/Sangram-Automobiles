@@ -9,6 +9,12 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
 from ..config import settings
+
+try:
+    from vercel_blob import put
+    VERCEL_BLOB_AVAILABLE = True
+except ImportError:
+    VERCEL_BLOB_AVAILABLE = False
 from ..database import get_db
 from ..deps import get_current_admin
 from ..models import (
@@ -439,12 +445,25 @@ async def admin_upload_image(
     if img.width > 2000:
         ratio = 2000 / img.width
         img = img.resize((2000, int(img.height * ratio)), Image.LANCZOS)
-    upload_dir = Path(settings.upload_dir)
-    upload_dir.mkdir(parents=True, exist_ok=True)
+
+    # Convert to WebP bytes
+    webp_buffer = io.BytesIO()
+    img.save(webp_buffer, "WEBP", quality=86, method=6)
+    webp_data = webp_buffer.getvalue()
     filename = f"{uuid.uuid4().hex}.webp"
-    img.save(upload_dir / filename, "WEBP", quality=86, method=6)
+
+    # Use Vercel Blob in production, local filesystem in development
+    if settings.use_vercel_blob and VERCEL_BLOB_AVAILABLE:
+        blob = put(filename, webp_data, {"access": "public", "token": settings.vercel_blob_token})
+        url = blob["url"]
+    else:
+        upload_dir = Path(settings.upload_dir)
+        upload_dir.mkdir(parents=True, exist_ok=True)
+        (upload_dir / filename).write_bytes(webp_data)
+        url = f"/uploads/{filename}"
+
     return {
-        "url": f"/uploads/{filename}",
+        "url": url,
         "width": img.width,
         "height": img.height,
         "filename": filename,

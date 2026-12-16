@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "echo 'Multi-service build handled by individual service configs'",
+  "devCommand": "echo 'Use docker-compose for local development'",
+  "installCommand": "echo 'Use individual service package managers'",
+  "regions": ["bom1"],
+  "functions": {
+    "backend/app/main.py": {
+      "maxDuration": 30,
+      "memory": 1024,
+      "runtime": "python3.12"
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/api/v1/:path*", "destination": "/api/v1/:path*" },
+    { "source": "/uploads/:path*", "destination": "/uploads/:path*" }
+  ],
+  "routes": [
+    { "src": "/api/v1/(.*)", "dest": "backend/app/main.py" },
+    { "src": "/uploads/(.*)", "dest": "backend/app/main.py" },
+    { "src": "/(.*)", "dest": "frontend/" }
+  ]
+}

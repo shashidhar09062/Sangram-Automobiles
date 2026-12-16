@@ -40,9 +40,15 @@ class Settings(BaseSettings):
     login_rate_window_seconds: int = 900
     duplicate_window_seconds: int = 300
 
+    vercel_blob_token: str | None = None
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+    @property
+    def use_vercel_blob(self) -> bool:
+        return self.vercel_blob_token is not None and self.environment == "production"
 
 
 @lru_cache
