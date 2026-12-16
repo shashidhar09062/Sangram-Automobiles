@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-50: #f1f7f2;
+  --color-forest-100: #dcebe1;
+  --color-forest-200: #bcd8c6;
+  --color-forest-300: #8fbba2;
+  --color-forest-400: #5c977b;
+  --color-forest-500: #3a7c60;
+  --color-forest-600: #2a634c;
+  --color-forest-700: #1f503d;
+  --color-forest-800: #143d2f;
+  --color-forest-900: #0d3025;
+  --color-forest-950: #07231a;
+
+  --color-leaf-50: #f4f8f1;
+  --color-leaf-100: #e5efdf;
+  --color-leaf-200: #cbdfc0;
+  --color-leaf-300: #a6c795;
+  --color-leaf-400: #7daa68;
+  --color-leaf-500: #5c8c47;
+  --color-leaf-600: #467036;
+  --color-leaf-700: #37582c;
+  --color-leaf-800: #2d4726;
+  --color-leaf-900: #263b21;
+
+  --color-cream-50: #fbfbf8;
+  --color-cream-100: #f6f7f2;
+  --color-cream-200: #eef0e8;
+  --color-cream-300: #e2e6da;
+
+  --color-ink-900: #12201a;
+  --color-ink-700: #2c3a33;
+  --color-ink-500: #5a6b62;
+  --color-ink-400: #7b8a81;
+
+  --color-brass-300: #d8cba9;
+  --color-brass-400: #c4b48c;
+  --color-brass-500: #a89668;
+  --color-brass-600: #8c7b52;
+
+  --font-sans: var(--font-manrope), var(--font-devanagari), var(--font-kannada), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-display: var(--font-fraunces), var(--font-devanagari), var(--font-kannada), Georgia,
+    "Times New Roman", serif;
+
+  --shadow-soft: 0 18px 50px -24px rgba(7, 35, 26, 0.28);
+  --shadow-card: 0 1px 2px rgba(7, 35, 26, 0.04), 0 24px 60px -40px rgba(7, 35, 26, 0.35);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream-50);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  html[lang="mr"] body,
+  html[lang="kn"] body {
+    line-height: 1.75;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--color-forest-950);
+    text-wrap: balance;
+  }
+
+  html[lang="mr"] h1,
+  html[lang="mr"] h2,
+  html[lang="mr"] h3,
+  html[lang="kn"] h1,
+  html[lang="kn"] h2,
+  html[lang="kn"] h3 {
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background: var(--color-forest-800);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest-600);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  img {
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-site {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-site {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .section {
+    padding-block: 4.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 6.5rem;
+    }
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-forest-600);
+  }
+
+  .kicker::before {
+    content: "";
+    display: inline-block;
+    width: 1.75rem;
+    height: 1px;
+    background: var(--color-brass-500);
+  }
+
+  .kicker-light {
+    color: var(--color-forest-200);
+  }
+
+  .kicker-light::before {
+    background: var(--color-brass-400);
+  }
+
+  .display-hero {
+    font-size: clamp(2.6rem, 6.2vw, 5.1rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .display-page {
+    font-size: clamp(2.2rem, 4.6vw, 3.9rem);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+  }
+
+  .display-section {
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  html[lang="mr"] .display-hero,
+  html[lang="mr"] .display-page,
+  html[lang="mr"] .display-section,
+  html[lang="kn"] .display-hero,
+  html[lang="kn"] .display-page,
+  html[lang="kn"] .display-section {
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+  }
+
+  .prose-site p {
+    color: var(--color-ink-500);
+    line-height: 1.8;
+  }
+
+  .prose-site p + p {
+    margin-top: 1rem;
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-cream-300);
+    background: #fff;
+    padding: 0.8rem 0.95rem;
+    font-size: 0.9375rem;
+    color: var(--color-ink-900);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .field::placeholder {
+    color: var(--color-ink-400);
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--color-forest-500);
+    box-shadow: 0 0 0 3px rgba(58, 124, 96, 0.14);
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: #b4453c;
+    box-shadow: 0 0 0 3px rgba(180, 69, 60, 0.1);
+  }
+
+  .field-label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-ink-700);
+  }
+
+  .error-text {
+    margin-top: 0.35rem;
+    font-size: 0.75rem;
+    color: #a33a32;
+  }
+
+  .hairline {
+    height: 1px;
+    background: var(--color-cream-300);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .image-zoom img {
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .image-zoom:hover img {
+    transform: scale(1.035);
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 300ms ease;
+  }
+
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

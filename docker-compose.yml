@@ -1,0 +1,84 @@
+name: sangram-automobiles
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sangram}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sangram_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-sangram}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sangram} -d ${POSTGRES_DB:-sangram}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    environment:
+      SAGRAM_ENVIRONMENT: ${SAGRAM_ENVIRONMENT:-production}
+      SAGRAM_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-sangram}:${POSTGRES_PASSWORD:-sangram_dev_password}@db:5432/${POSTGRES_DB:-sangram}
+      SAGRAM_JWT_SECRET: ${SAGRAM_JWT_SECRET:-dev-only-change-me-in-production-32chars}
+      SAGRAM_ADMIN_EMAIL: ${SAGRAM_ADMIN_EMAIL:-admin@sangramautomobiles.in}
+      SAGRAM_ADMIN_PASSWORD: ${SAGRAM_ADMIN_PASSWORD:-SangramAdmin@2026}
+      SAGRAM_ADMIN_NAME: ${SAGRAM_ADMIN_NAME:-Sangram Admin}
+      SAGRAM_CORS_ORIGINS: ${SAGRAM_CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      SAGRAM_COOKIE_SECURE: ${SAGRAM_COOKIE_SECURE:-false}
+      SAGRAM_AUTO_SEED: "true"
+      SAGRAM_UPLOAD_DIR: uploads
+      SAGRAM_RATE_LIMIT_ENABLED: "true"
+    volumes:
+      - backend_uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3).status == 200 else 1)",
+        ]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_INTERNAL_URL: http://backend:8000
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    restart: unless-stopped
+    environment:
+      BACKEND_INTERNAL_URL: http://backend:8000
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/en').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
+
+volumes:
+  pgdata:
+  backend_uploads:
