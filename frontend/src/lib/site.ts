@@ -1,9 +1,9 @@
 export const siteConfig = {
   name: "Sangram Automobiles",
   altName: "Sangram Agro Engineering",
-  phoneDisplay: "+91 86693 71998",
-  phoneE164: "+918669371998",
-  whatsappNumber: "918669371998",
+  phoneDisplay: "+91 70284 01998",
+  phoneE164: "+917028401998",
+  whatsappNumber: "917028401998",
   email: "Shivgadikar1998@gmail.com",
   instagram: "https://www.instagram.com/sangram_agro_engineering/",
   address: {

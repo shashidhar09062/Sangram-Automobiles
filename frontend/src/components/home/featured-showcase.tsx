@@ -7,7 +7,7 @@ import { useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Product } from "@/lib/types";
 import { localePath } from "@/i18n";
-import { whatsappLink } from "@/lib/site";
+import { whatsappLink, siteConfig } from "@/lib/site";
 import { ArrowRightIcon, WhatsAppIcon } from "@/components/icons";
 
 export function FeaturedShowcase({
@@ -174,7 +174,7 @@ export function FeaturedShowcase({
             {labels.requestQuote}
           </a>
           <a
-            href={`tel:+918669371998`}
+            href={`tel:${siteConfig.phoneE164}`}
             className="inline-flex items-center justify-center gap-2.5 rounded-sm border border-white/25 px-6 py-3.5 text-[0.8rem] font-semibold text-cream-50 transition-colors hover:border-white/60"
           >
             <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">

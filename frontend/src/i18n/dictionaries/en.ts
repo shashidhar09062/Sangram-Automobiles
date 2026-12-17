@@ -35,7 +35,7 @@ export const en = {
     contact: {
       title: "Contact Us | Sangram Automobiles",
       description:
-        "Contact Sangram Automobiles in Muchandi, Taluka Jat, District Sangli, Maharashtra. Call or WhatsApp +91 86693 71998 or email Shivgadikar1998@gmail.com.",
+        "Contact Sangram Automobiles in Muchandi, Taluka Jat, District Sangli, Maharashtra. Call or WhatsApp +91 70284 01998 or email Shivgadikar1998@gmail.com.",
     },
     privacy: {
       title: "Privacy Policy | Sangram Automobiles",
@@ -367,7 +367,7 @@ export const en = {
       "This website does not use advertising, analytics, or session cookies.",
     s6Title: "6. Your choices and contact",
     s6Body:
-      "You may ask us to correct, update or delete the enquiry information you have submitted by calling or messaging +91 86693 71998 or emailing Shivgadikar1998@gmail.com. We will respond within a reasonable time.",
+      "You may ask us to correct, update or delete the enquiry information you have submitted by calling or messaging +91 70284 01998 or emailing Shivgadikar1998@gmail.com. We will respond within a reasonable time.",
   },
   termsPage: {
     kicker: "Legal",
@@ -392,7 +392,7 @@ export const en = {
       "We take care to keep website information accurate and up to date, but we do not warrant that every page is error-free or uninterrupted. To the extent permitted by law, Sangram Automobiles is not liable for losses arising solely from reliance on general website content without a confirmed quotation.",
     s6Title: "6. Governing law and contact",
     s6Body:
-      "These terms are governed by the laws of India, with courts in Sangli District, Maharashtra having jurisdiction. For any questions about these terms, contact us on +91 86693 71998 or Shivgadikar1998@gmail.com.",
+      "These terms are governed by the laws of India, with courts in Sangli District, Maharashtra having jurisdiction. For any questions about these terms, contact us on +91 70284 01998 or Shivgadikar1998@gmail.com.",
   },
   galleryPage: {
     kicker: "Gallery",

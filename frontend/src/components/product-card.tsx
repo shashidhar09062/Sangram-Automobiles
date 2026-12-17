@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n";
 import type { Product } from "@/lib/types";
+import { siteConfig } from "@/lib/site";
 import { ArrowRightIcon, WhatsAppIcon } from "./icons";
 
 export function ProductCard({
@@ -16,7 +17,7 @@ export function ProductCard({
 }) {
   const href = localePath(locale, `/products/${product.slug}`);
   const image = product.primary_image || product.images[0]?.url;
-  const whatsappUrl = `https://wa.me/918669371998?text=${encodeURIComponent(`Hello Sangram Automobiles, I am interested in ${product.name.en}. Please share the details and quotation.`)}`;
+  const whatsappUrl = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(`Hello Sangram Automobiles, I am interested in ${product.name.en}. Please share the details and quotation.`)}`;
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-sm border border-cream-300 bg-white transition-all duration-500 hover:-translate-y-1 hover:border-forest-900/20 hover:shadow-[0_28px_60px_-40px_rgba(7,35,26,0.45)]">

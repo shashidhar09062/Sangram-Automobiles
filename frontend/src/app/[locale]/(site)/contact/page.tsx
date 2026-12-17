@@ -172,7 +172,7 @@ export default async function ContactPage({
                   {dict.common.requestQuote}
                 </a>
                 <a
-                  href={`tel:+918669371998`}
+                  href={`tel:${siteConfig.phoneE164}`}
                   className="inline-flex items-center justify-center gap-2.5 rounded-sm border border-forest-900/20 px-6 py-3.5 text-[0.8125rem] font-semibold text-forest-900 transition-colors hover:border-forest-900 hover:bg-forest-900 hover:text-cream-50"
                 >
                   <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
