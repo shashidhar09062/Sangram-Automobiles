@@ -161,10 +161,25 @@ export default async function ContactPage({
             <div className="mt-8 border-t border-cream-300 pt-6">
               <h3 className="font-display text-xl text-forest-950">{c.quoteTitle}</h3>
               <p className="mt-2 text-[0.84rem] leading-relaxed text-ink-500">{c.quoteBody}</p>
-              <div className="mt-5">
-                <ButtonLink href={localePath(locale, "/quote")} variant="primary">
+              <div className="mt-5 flex flex-col gap-3">
+                <a
+                  href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(dict.whatsapp.defaultMessage)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center justify-center gap-2.5 rounded-sm bg-forest-900 px-6 py-3.5 text-[0.8125rem] font-semibold text-cream-50 transition-colors hover:bg-forest-800"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
                   {dict.common.requestQuote}
-                </ButtonLink>
+                </a>
+                <a
+                  href={`tel:+918669371998`}
+                  className="inline-flex items-center justify-center gap-2.5 rounded-sm border border-forest-900/20 px-6 py-3.5 text-[0.8125rem] font-semibold text-forest-900 transition-colors hover:border-forest-900 hover:bg-forest-900 hover:text-cream-50"
+                >
+                  <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                  </svg>
+                  {dict.common.callUs}
+                </a>
               </div>
             </div>
           </div>

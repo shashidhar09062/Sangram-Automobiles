@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { getDictionary, localePath } from "@/i18n";
 import { buildMetadata } from "@/lib/metadata";
-import { getProducts } from "@/lib/api";
 import { PageHero } from "@/components/ui";
-import { EnquiryForm, EnquirySidebar } from "@/components/enquiry-form";
+import { ContactCTA } from "@/components/contact-cta";
 
 export async function generateMetadata({
   params,
@@ -32,11 +30,6 @@ export default async function QuotePage({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
-  const products = await getProducts();
-  const options = products.map((product) => ({
-    slug: product.slug,
-    name: product.name[locale],
-  }));
 
   return (
     <>
@@ -50,20 +43,8 @@ export default async function QuotePage({
         ]}
       />
       <section className="section bg-cream-50">
-        <div className="container-site grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-start lg:gap-12">
-          <Suspense
-            fallback={
-              <div className="h-[560px] animate-pulse rounded-sm border border-cream-300 bg-white" />
-            }
-          >
-            <EnquiryForm
-              products={options}
-              labels={dict.quotePage}
-              whatsapp={dict.whatsapp}
-              privacyHref={localePath(locale, "/privacy")}
-            />
-          </Suspense>
-          <EnquirySidebar locale={locale} labels={dict.quotePage} />
+        <div className="container-site">
+          <ContactCTA locale={locale} dict={dict} />
         </div>
       </section>
     </>

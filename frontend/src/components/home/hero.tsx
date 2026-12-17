@@ -5,7 +5,7 @@ import type { Dictionary } from "@/i18n";
 import { siteConfig } from "@/lib/site";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui";
-import { MapPinIcon } from "@/components/icons";
+import { MapPinIcon, WhatsAppIcon } from "@/components/icons";
 
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
@@ -34,9 +34,15 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               <ButtonLink href={localePath(locale, "/products")} variant="primary">
                 {dict.common.exploreProducts}
               </ButtonLink>
-              <ButtonLink href={localePath(locale, "/quote")} variant="secondary">
+              <a
+                href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(dict.whatsapp.defaultMessage)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-sm border border-forest-900/20 px-6 py-3.5 text-[0.8125rem] font-semibold text-forest-900 transition-colors hover:border-forest-900 hover:bg-forest-900 hover:text-cream-50"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
                 {dict.common.requestQuote}
-              </ButtonLink>
+              </a>
             </div>
           </Reveal>
           <Reveal delay={0.32}>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n";
 import type { Product } from "@/lib/types";
-import { ArrowRightIcon } from "./icons";
+import { ArrowRightIcon, WhatsAppIcon } from "./icons";
 
 export function ProductCard({
   product,
@@ -16,6 +16,8 @@ export function ProductCard({
 }) {
   const href = localePath(locale, `/products/${product.slug}`);
   const image = product.primary_image || product.images[0]?.url;
+  const whatsappUrl = `https://wa.me/918669371998?text=${encodeURIComponent(`Hello Sangram Automobiles, I am interested in ${product.name.en}. Please share the details and quotation.`)}`;
+
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-sm border border-cream-300 bg-white transition-all duration-500 hover:-translate-y-1 hover:border-forest-900/20 hover:shadow-[0_28px_60px_-40px_rgba(7,35,26,0.45)]">
       <Link href={href} className="relative block aspect-[4/3] overflow-hidden bg-cream-200">
@@ -53,12 +55,15 @@ export function ProductCard({
             {labels.viewProduct}
             <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
-          <Link
-            href={`${localePath(locale, "/quote")}?product=${product.slug}`}
-            className="text-[0.68rem] font-medium text-ink-400 underline decoration-cream-300 underline-offset-4 transition-colors hover:text-forest-800"
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-[0.68rem] font-medium text-ink-400 underline decoration-cream-300 underline-offset-4 transition-colors hover:text-forest-800"
           >
+            <WhatsAppIcon className="h-3.5 w-3.5" />
             {labels.requestQuote}
-          </Link>
+          </a>
         </div>
       </div>
     </article>

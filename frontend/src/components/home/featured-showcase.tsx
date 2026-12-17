@@ -106,6 +106,7 @@ export function FeaturedShowcase({
               key={item.slug}
               type="button"
               role="tab"
+              aria-label={item.name[locale]}
               aria-selected={i === index}
               onClick={() => setIndex(i)}
               className={`rounded-sm border px-3.5 py-2 text-[0.7rem] font-semibold tracking-[0.03em] transition-colors ${
@@ -163,21 +164,23 @@ export function FeaturedShowcase({
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Link
-            href={localePath(locale, `/quote?product=${product.slug}`)}
-            className="group inline-flex items-center justify-center gap-2.5 rounded-sm bg-cream-50 px-6 py-3.5 text-[0.8rem] font-semibold text-forest-950 transition-colors hover:bg-white"
-          >
-            {labels.requestQuote}
-            <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
           <a
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2.5 rounded-sm border border-white/25 px-6 py-3.5 text-[0.8rem] font-semibold text-cream-50 transition-colors hover:border-white/60"
+            className="group inline-flex items-center justify-center gap-2.5 rounded-sm bg-cream-50 px-6 py-3.5 text-[0.8rem] font-semibold text-forest-950 transition-colors hover:bg-white"
           >
             <WhatsAppIcon className="h-4 w-4" />
-            WhatsApp
+            {labels.requestQuote}
+          </a>
+          <a
+            href={`tel:+918669371998`}
+            className="inline-flex items-center justify-center gap-2.5 rounded-sm border border-white/25 px-6 py-3.5 text-[0.8rem] font-semibold text-cream-50 transition-colors hover:border-white/60"
+          >
+            <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+            </svg>
+            Call Now
           </a>
           <Link
             href={localePath(locale, `/products/${product.slug}`)}

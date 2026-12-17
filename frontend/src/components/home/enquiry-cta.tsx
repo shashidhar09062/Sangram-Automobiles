@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n";
 import type { Dictionary } from "@/i18n";
 import type { GalleryItem } from "@/lib/types";
-import { siteConfig, whatsappLink } from "@/lib/site";
+import { siteConfig } from "@/lib/site";
 import { ButtonLink, SectionHeading } from "@/components/ui";
 import { ArrowUpRightIcon, CheckIcon, InstagramIcon, MailIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
@@ -212,7 +212,7 @@ export function AboutIntro({ locale, dict }: { locale: Locale; dict: Dictionary 
   );
 }
 
-export function EnquiryCTA({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+export function EnquiryCTA({ locale: _locale, dict }: { locale: Locale; dict: Dictionary }) {
   const points = [dict.home.ctaPoints1, dict.home.ctaPoints2, dict.home.ctaPoints3];
   return (
     <section className="relative overflow-hidden bg-forest-900 text-cream-50">
@@ -249,17 +249,23 @@ export function EnquiryCTA({ locale, dict }: { locale: Locale; dict: Dictionary 
             {dict.quotePage.sidebarBody}
           </p>
           <div className="mt-6 flex flex-col gap-3">
-            <ButtonLink href={localePath(locale, "/quote")} variant="primary" className="w-full">
-              {dict.common.requestQuote}
-            </ButtonLink>
             <a
-              href={whatsappLink(dict.whatsapp.defaultMessage)}
+              href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(dict.whatsapp.defaultMessage)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2.5 rounded-sm border border-forest-900/20 px-6 py-3.5 text-[0.8125rem] font-semibold text-forest-900 transition-colors hover:border-forest-900 hover:bg-forest-900 hover:text-cream-50"
+              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-sm bg-forest-900 px-6 py-3.5 text-[0.8125rem] font-semibold text-cream-50 transition-colors hover:bg-forest-800"
             >
               <WhatsAppIcon className="h-4 w-4" />
-              {dict.common.whatsapp}
+              {dict.common.requestQuote}
+            </a>
+            <a
+              href={`tel:+918669371998`}
+              className="inline-flex w-full items-center justify-center gap-2.5 rounded-sm border border-forest-900/20 px-6 py-3.5 text-[0.8125rem] font-semibold text-forest-900 transition-colors hover:border-forest-900 hover:bg-forest-900 hover:text-cream-50"
+            >
+              <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+              </svg>
+              {dict.common.callUs}
             </a>
           </div>
           <div className="mt-6 space-y-3 border-t border-cream-300 pt-5 text-[0.8rem] text-ink-700">

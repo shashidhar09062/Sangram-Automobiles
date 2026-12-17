@@ -12,10 +12,10 @@ import { Breadcrumbs, ButtonLink } from "@/components/ui";
 import { ProductGallery } from "@/components/product-gallery";
 import { ProductCard } from "@/components/product-card";
 import {
-  ArrowRightIcon,
   CheckIcon,
   ShieldIcon,
   WhatsAppIcon,
+  PhoneIcon,
 } from "@/components/icons";
 
 export async function generateStaticParams() {
@@ -101,7 +101,6 @@ export default async function ProductDetailPage({
   const whatsapp = whatsappLink(
     `${dict.productPage.whatsappMessage} ${product.name[locale]}${dict.productPage.whatsappMessageSuffix}`,
   );
-  const quoteHref = `${localePath(locale, "/quote")}?product=${product.slug}`;
 
   return (
     <>
@@ -156,17 +155,21 @@ export default async function ProductDetailPage({
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href={quoteHref} variant="primary">
-                {dict.common.requestQuote}
-              </ButtonLink>
               <a
                 href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 rounded-sm border border-forest-900/25 px-6 py-3.5 text-[0.8125rem] font-semibold text-forest-900 transition-colors hover:border-forest-900 hover:bg-forest-900 hover:text-cream-50"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-sm bg-forest-900 px-6 py-3.5 text-[0.8125rem] font-semibold text-cream-50 transition-colors hover:bg-forest-800"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 {dict.common.whatsappEnquiry}
+              </a>
+              <a
+                href={`tel:${siteConfig.phoneE164}`}
+                className="inline-flex items-center justify-center gap-2.5 rounded-sm border border-forest-900/25 px-6 py-3.5 text-[0.8125rem] font-semibold text-forest-900 transition-colors hover:border-forest-900 hover:bg-forest-900 hover:text-cream-50"
+              >
+                <PhoneIcon className="h-4 w-4" />
+                {dict.common.callUs}
               </a>
             </div>
 
@@ -273,20 +276,20 @@ export default async function ProductDetailPage({
                 </p>
               </div>
               <div className="mt-6 flex shrink-0 flex-col gap-3 sm:flex-row md:mt-0 md:flex-col">
-                <Link
-                  href={quoteHref}
-                  className="group inline-flex items-center justify-center gap-2.5 rounded-sm bg-cream-50 px-6 py-3.5 text-[0.8rem] font-semibold text-forest-950 transition-colors hover:bg-white"
-                >
-                  {dict.common.requestQuote}
-                  <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
                 <a
                   href={whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 rounded-sm border border-white/25 px-6 py-3.5 text-[0.8rem] font-semibold text-cream-50 transition-colors hover:border-white/60"
+                  className="group inline-flex items-center justify-center gap-2.5 rounded-sm bg-cream-50 px-6 py-3.5 text-[0.8rem] font-semibold text-forest-950 transition-colors hover:bg-white"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
+                  {dict.common.requestQuote}
+                </a>
+                <a
+                  href={`tel:${siteConfig.phoneE164}`}
+                  className="inline-flex items-center justify-center gap-2.5 rounded-sm border border-white/25 px-6 py-3.5 text-[0.8rem] font-semibold text-cream-50 transition-colors hover:border-white/60"
+                >
+                  <PhoneIcon className="h-4 w-4" />
                   WhatsApp
                 </a>
               </div>
